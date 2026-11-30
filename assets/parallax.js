@@ -2,7 +2,8 @@
   const profile = document.querySelector(".profile");
   const frame = document.querySelector(".portrait-frame");
   const glow = document.querySelector(".portrait-glow");
-  if (!profile || !frame || !glow) return;
+  const copy = document.querySelector(".profile-copy");
+  if (!profile || !frame || !glow || !copy) return;
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const fine = window.matchMedia("(pointer: fine)");
@@ -20,6 +21,9 @@
     frame.style.setProperty("--sy", state.sy.toFixed(2) + "px");
     glow.style.setProperty("--gx", (-state.x * 1.5).toFixed(2) + "px");
     glow.style.setProperty("--gy", (-state.y * 1.5 + state.sy * 0.4).toFixed(2) + "px");
+    copy.style.setProperty("--tx", (-state.x * 0.35).toFixed(2) + "px");
+    copy.style.setProperty("--ty", (-state.y * 0.35).toFixed(2) + "px");
+    copy.style.setProperty("--tsy", (-state.sy * 0.35).toFixed(2) + "px");
   }
 
   function settle() {
