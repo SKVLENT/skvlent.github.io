@@ -94,6 +94,7 @@
     }
 
     html.smooth-scroll {
+      scroll-behavior: auto;
       scroll-snap-type: none;
     }
 
@@ -119,6 +120,32 @@
       text-rendering: optimizeLegibility;
     }
 
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -18%;
+      z-index: 0;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      will-change: transform;
+    }
+
+    body::before {
+      background-image:
+        radial-gradient(38% 42% at 28% 32%, var(--glow-blue), transparent 70%),
+        radial-gradient(34% 38% at 72% 68%, var(--glow-purple), transparent 72%);
+      animation: aurora-a 26s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      background-image:
+        radial-gradient(30% 34% at 68% 24%, var(--glow-purple), transparent 72%),
+        radial-gradient(36% 40% at 34% 76%, var(--glow-blue), transparent 74%);
+      opacity: 0.6;
+      animation: aurora-b 34s ease-in-out infinite alternate;
+    }
+
     a {
       color: var(--accent);
       text-decoration: none;
@@ -135,6 +162,8 @@
     }
 
     main {
+      position: relative;
+      z-index: 1;
       width: 100%;
       margin: 0;
       padding: 0;
@@ -772,6 +801,18 @@
       50% { transform: translateY(-4px); opacity: 1; }
     }
 
+    @keyframes aurora-a {
+      0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+      50% { transform: translate3d(2%, 3%, 0) scale(1.08); }
+      100% { transform: translate3d(-1%, 1%, 0) scale(1.03); }
+    }
+
+    @keyframes aurora-b {
+      0% { transform: translate3d(2%, -3%, 0) scale(1.04); }
+      50% { transform: translate3d(-3%, 2%, 0) scale(1); }
+      100% { transform: translate3d(1%, -1%, 0) scale(1.06); }
+    }
+
     .portrait-wrap,
     .badge,
     h1,
@@ -1026,12 +1067,6 @@
 
       .support-button {
         width: 100%;
-      }
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      html {
-        scroll-snap-type: none;
       }
     }
 
