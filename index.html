@@ -494,6 +494,23 @@
       margin-bottom: 28px;
     }
 
+    .panel .section-head {
+      transform: translate3d(
+        calc(var(--mx, 0) * 5px),
+        calc(var(--my, 0) * 4px + var(--sy, 0px) * -0.35),
+        0
+      );
+    }
+
+    .panel .tile-grid,
+    .panel .pill-list {
+      transform: translate3d(
+        calc(var(--mx, 0) * -3px),
+        calc(var(--my, 0) * -2px + var(--sy, 0px) * 0.22),
+        0
+      );
+    }
+
     .eyebrow {
       margin: 0 0 10px;
       color: var(--accent);
@@ -1132,7 +1149,10 @@
 
       .portrait-frame,
       .portrait-glow,
-      .profile-copy {
+      .profile-copy,
+      .panel .section-head,
+      .panel .tile-grid,
+      .panel .pill-list {
         transform: none !important;
       }
 
