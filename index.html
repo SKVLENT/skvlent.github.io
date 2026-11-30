@@ -142,12 +142,47 @@
       text-align: left;
     }
 
+    .portrait-wrap {
+      position: relative;
+      width: 100%;
+      perspective: 900px;
+    }
+
+    .portrait-glow {
+      position: absolute;
+      inset: 6% -12% 10%;
+      z-index: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(10, 132, 255, 0.32), rgba(94, 92, 230, 0.12) 45%, transparent 70%);
+      filter: blur(42px);
+      opacity: 0.55;
+      pointer-events: none;
+      transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
+      will-change: transform;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .portrait-glow {
+        opacity: 0.75;
+      }
+    }
+
     .portrait-frame {
+      --px: 0px;
+      --py: 0px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --sy: 0px;
+      position: relative;
+      z-index: 1;
       width: 100%;
       padding: 1px;
       border-radius: 30px;
       background: var(--portrait-border);
       box-shadow: var(--portrait-shadow);
+      transform: translate3d(var(--px), calc(var(--py) + var(--sy)), 0) rotateX(var(--rx)) rotateY(var(--ry));
+      transform-origin: center;
+      will-change: transform;
     }
 
     .portrait-frame img {
@@ -557,7 +592,7 @@
       }
     }
 
-    .portrait-frame,
+    .portrait-wrap,
     .badge,
     h1,
     .tagline,
@@ -567,7 +602,7 @@
       animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
 
-    .portrait-frame { animation-delay: 0.02s; }
+    .portrait-wrap { animation-delay: 0.02s; }
     .badge { animation-delay: 0.06s; }
     h1 { animation-delay: 0.10s; }
     .tagline { animation-delay: 0.14s; }
@@ -582,7 +617,7 @@
         padding-top: 56px;
       }
 
-      .portrait-frame {
+      .portrait-wrap {
         width: 100%;
         max-width: 300px;
         margin: 0 auto;
@@ -614,7 +649,7 @@
         padding-top: 48px;
       }
 
-      .portrait-frame {
+      .portrait-wrap {
         max-width: 280px;
       }
 
@@ -706,14 +741,22 @@
       .pill:hover {
         transform: none;
       }
+
+      .portrait-frame,
+      .portrait-glow {
+        transform: none !important;
+      }
     }
   </style>
 </head>
 <body>
   <main>
     <section class="profile" aria-labelledby="title">
-      <div class="portrait-frame">
-        <img src="assets/portrait.jpg" alt="Portrait of Ilyas" width="1086" height="1448" fetchpriority="high" decoding="async">
+      <div class="portrait-wrap">
+        <div class="portrait-glow" aria-hidden="true"></div>
+        <div class="portrait-frame">
+          <img src="assets/portrait.jpg" alt="Portrait of Ilyas" width="1086" height="1448" fetchpriority="high" decoding="async">
+        </div>
       </div>
       <div class="profile-copy">
         <p class="badge"><span class="badge-dot" aria-hidden="true"></span>Independent · Non-commercial</p>
@@ -863,5 +906,7 @@
     <p>© 2026 SKVLENT</p>
     <p>Independent, non-commercial. Samara, Russian Federation.</p>
   </footer>
+
+  <script src="assets/parallax.js" defer></script>
 </body>
 </html>
