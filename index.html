@@ -137,6 +137,7 @@
     }
 
     .panel {
+      position: relative;
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
@@ -331,37 +332,6 @@
       gap: 14px 24px;
     }
 
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      color: var(--secondary);
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      transition: color 0.2s ease;
-    }
-
-    .text-link svg {
-      width: 14px;
-      height: 14px;
-      flex: 0 0 14px;
-      transition: transform 0.2s ease;
-    }
-
-    .text-link:hover {
-      color: var(--text);
-    }
-
-    .text-link:hover .arrow-down {
-      transform: translateY(2px);
-    }
-
-    .text-link:hover .arrow-up {
-      transform: translate(2px, -2px);
-    }
-
     .support-button {
       position: relative;
       height: 48px;
@@ -458,6 +428,10 @@
 
     .scroll-cue:hover {
       color: var(--text);
+    }
+
+    .scroll-cue.up svg {
+      animation-name: cue-up;
     }
 
     .section-head {
@@ -791,6 +765,11 @@
       50% { transform: translateY(4px); opacity: 1; }
     }
 
+    @keyframes cue-up {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
     .portrait-wrap,
     .badge,
     h1,
@@ -885,8 +864,8 @@
       }
 
       .profile {
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 0 18px;
+        grid-template-columns: 1fr;
+        gap: 0;
         align-items: center;
         padding: 48px 18px 80px;
       }
@@ -894,10 +873,9 @@
       .portrait-wrap {
         grid-column: 1;
         grid-row: 1;
-        width: 64px;
-        max-width: 64px;
-        margin: 0;
-        align-self: center;
+        width: 84px;
+        max-width: 84px;
+        margin: 0 auto;
       }
 
       .portrait-glow {
@@ -905,17 +883,17 @@
       }
 
       .portrait-frame {
-        width: 64px;
-        height: 64px;
-        border-radius: 16px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        width: 84px;
+        height: 84px;
+        border-radius: 20px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
       }
 
       .portrait-frame img {
         width: 100%;
         height: 100%;
         aspect-ratio: 1 / 1;
-        border-radius: 15px;
+        border-radius: 19px;
         object-fit: cover;
       }
 
@@ -924,45 +902,51 @@
       }
 
       h1 {
-        grid-column: 2;
-        grid-row: 1;
-        align-self: center;
-        margin: 0;
-        font-size: clamp(40px, 12vw, 56px);
+        grid-column: 1;
+        grid-row: 2;
+        margin: 18px 0 0;
+        text-align: center;
+        font-size: clamp(48px, 14vw, 64px);
         line-height: 0.95;
       }
 
       .badge {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        justify-self: start;
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: center;
         margin-top: 14px;
       }
 
       .tagline {
-        grid-column: 1 / -1;
-        grid-row: 3;
-        margin-top: 12px;
+        grid-column: 1;
+        grid-row: 4;
+        margin: 18px auto 0;
+        text-align: center;
         font-size: 20px;
       }
 
       .intro {
-        grid-column: 1 / -1;
-        grid-row: 4;
-        margin-top: 14px;
+        grid-column: 1;
+        grid-row: 5;
+        margin-top: 20px;
         font-size: 15px;
       }
 
       .location {
-        grid-column: 1 / -1;
-        grid-row: 5;
+        grid-column: 1;
+        grid-row: 6;
         margin-top: 14px;
       }
 
       .profile-actions {
-        grid-column: 1 / -1;
-        grid-row: 6;
-        margin-top: 20px;
+        grid-column: 1;
+        grid-row: 7;
+        width: 100%;
+        margin-top: 24px;
+      }
+
+      .support-button {
+        width: 100%;
       }
 
       .section-head {
@@ -1037,10 +1021,6 @@
         gap: 12px;
       }
 
-      .text-link {
-        justify-content: flex-start;
-      }
-
       .support-button {
         width: 100%;
       }
@@ -1063,11 +1043,6 @@
       .support-button:hover,
       .tile-card:hover,
       .pill:hover {
-        transform: none;
-      }
-
-      .text-link:hover .arrow-down,
-      .text-link:hover .arrow-up {
         transform: none;
       }
 
@@ -1113,20 +1088,6 @@
             <span class="flag" role="img" aria-label="Russia">🇷🇺</span>
           </p>
           <div class="profile-actions">
-            <a class="text-link" href="#research">
-              Explore research
-              <svg class="arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M12 5v14"/>
-                <path d="m6 13 6 6 6-6"/>
-              </svg>
-            </a>
-            <a class="text-link" href="https://github.com/SKVLENT" target="_blank" rel="noopener noreferrer">
-              GitHub
-              <svg class="arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M7 17 17 7"/>
-                <path d="M7 7h10v10"/>
-              </svg>
-            </a>
             <button class="support-button" type="button" title="Support — coming soon" aria-label="Support (coming soon)">
               <span class="support-inner">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
@@ -1227,6 +1188,14 @@
           </div>
         </div>
       </div>
+
+      <a class="scroll-cue" href="#apps" aria-label="Scroll to apps">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 5v14"/>
+          <path d="m6 13 6 6 6-6"/>
+        </svg>
+      </a>
     </section>
 
     <section id="apps" class="panel" aria-labelledby="apps-title">
@@ -1284,6 +1253,14 @@
           </div>
         </div>
       </div>
+
+      <a class="scroll-cue" href="#links" aria-label="Scroll to links">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 5v14"/>
+          <path d="m6 13 6 6 6-6"/>
+        </svg>
+      </a>
     </section>
 
     <section id="links" class="panel links-panel" aria-labelledby="links-title">
@@ -1333,6 +1310,14 @@
           </a>
         </div>
       </div>
+
+      <a class="scroll-cue up" href="#bio" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 19V5"/>
+          <path d="m6 11 6-6 6 6"/>
+        </svg>
+      </a>
     </section>
   </main>
 
