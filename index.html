@@ -128,22 +128,46 @@
       z-index: 0;
       pointer-events: none;
       background-repeat: no-repeat;
-      will-change: transform;
+      will-change: transform, opacity;
     }
 
     body::before {
       background-image:
         radial-gradient(38% 42% at 28% 32%, var(--glow-blue), transparent 70%),
         radial-gradient(34% 38% at 72% 68%, var(--glow-purple), transparent 72%);
-      animation: aurora-a 26s ease-in-out infinite alternate;
+      animation:
+        aurora-a 18s ease-in-out infinite alternate,
+        aurora-glow 9s ease-in-out infinite alternate;
     }
 
     body::after {
       background-image:
         radial-gradient(30% 34% at 68% 24%, var(--glow-purple), transparent 72%),
         radial-gradient(36% 40% at 34% 76%, var(--glow-blue), transparent 74%);
-      opacity: 0.6;
-      animation: aurora-b 34s ease-in-out infinite alternate;
+      opacity: 0.55;
+      animation:
+        aurora-b 24s ease-in-out infinite alternate,
+        aurora-fade 12s ease-in-out infinite alternate;
+    }
+
+    .aurora-sheen {
+      position: fixed;
+      top: -40%;
+      left: -40%;
+      width: 180%;
+      height: 180%;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 30%,
+        var(--glow-blue) 44%,
+        var(--glow-purple) 52%,
+        transparent 70%
+      );
+      opacity: 0.85;
+      animation: aurora-sweep 18s ease-in-out infinite alternate;
+      will-change: transform;
     }
 
     a {
@@ -802,15 +826,31 @@
     }
 
     @keyframes aurora-a {
-      0% { transform: translate3d(-3%, -2%, 0) scale(1); }
-      50% { transform: translate3d(2%, 3%, 0) scale(1.08); }
-      100% { transform: translate3d(-1%, 1%, 0) scale(1.03); }
+      0% { transform: translate3d(-5%, -4%, 0) scale(1) rotate(-1.5deg); }
+      50% { transform: translate3d(5%, 4%, 0) scale(1.14) rotate(1.5deg); }
+      100% { transform: translate3d(-2%, 8%, 0) scale(1.04) rotate(0deg); }
     }
 
     @keyframes aurora-b {
-      0% { transform: translate3d(2%, -3%, 0) scale(1.04); }
-      50% { transform: translate3d(-3%, 2%, 0) scale(1); }
-      100% { transform: translate3d(1%, -1%, 0) scale(1.06); }
+      0% { transform: translate3d(4%, -3%, 0) scale(1.07) rotate(1.5deg); }
+      50% { transform: translate3d(-5%, 4%, 0) scale(1) rotate(-1.5deg); }
+      100% { transform: translate3d(2%, 7%, 0) scale(1.12) rotate(0.5deg); }
+    }
+
+    @keyframes aurora-glow {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes aurora-fade {
+      0% { opacity: 0.35; }
+      100% { opacity: 0.75; }
+    }
+
+    @keyframes aurora-sweep {
+      0% { transform: translate3d(-12%, -2%, 0) rotate(-1deg); }
+      50% { transform: translate3d(6%, 2%, 0) rotate(1deg); }
+      100% { transform: translate3d(12%, -1%, 0) rotate(0deg); }
     }
 
     .portrait-wrap,
@@ -1105,6 +1145,8 @@
   </style>
 </head>
 <body>
+  <div class="aurora-sheen" aria-hidden="true"></div>
+
   <main>
     <section class="profile-panel" id="bio" aria-labelledby="title">
       <div class="profile">
